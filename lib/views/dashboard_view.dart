@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:spendwise_project/widgets/bottom_nav_bar.dart';
 import 'package:spendwise_project/widgets/budget_progress_bar.dart';
 import 'package:spendwise_project/widgets/budget_summary_card.dart';
 
@@ -12,6 +13,7 @@ class DashboardView extends StatefulWidget {
 }
 
 class _DashboardViewState extends State<DashboardView> {
+  int selectedIndex=0;
    final double monthlyBudget=1000;
   final double spent=325;
   @override
@@ -59,8 +61,16 @@ class _DashboardViewState extends State<DashboardView> {
             ],
           ),
           ),
-      )
       ),
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: selectedIndex,
+        onTap: (index) {
+          setState(() {
+            selectedIndex=index;
+          });
+        },),
     );
+    
   }
 }
