@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:spendwise_project/widgets/bottom_nav_bar.dart';
 import 'package:spendwise_project/widgets/budget_progress_bar.dart';
 import 'package:spendwise_project/widgets/budget_summary_card.dart';
+import 'package:spendwise_project/widgets/screen_title.dart';
 
 class DashboardView extends StatefulWidget {
  
@@ -30,14 +31,15 @@ class _DashboardViewState extends State<DashboardView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 20,),
-              Text(
-                'Dashboard',
-                style: TextStyle(
-                  fontSize: 30,
-                  color:Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              // Text(
+              //   'Dashboard',
+              //   style: TextStyle(
+              //     fontSize: 30,
+              //     color:Colors.black,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
+              ScreenTitle(title: 'Dashboard'),
               const SizedBox(height: 10,),
         
               BudgetSummaryCard(

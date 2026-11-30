@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:spendwise_project/theme/app_colors.dart';
 import 'package:spendwise_project/views/dashboard_view.dart';
+import 'package:spendwise_project/views/transactions_view.dart';
 
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -29,6 +30,12 @@ class BottomNavBar extends StatelessWidget {
             Navigator.pushAndRemoveUntil(
               context, 
               MaterialPageRoute(builder: (context)=>DashboardView()), 
+              (route)=>false);
+          }
+          else if(index==1){
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context)=>TransactionsView()), 
               (route)=>false);
           }
         },
