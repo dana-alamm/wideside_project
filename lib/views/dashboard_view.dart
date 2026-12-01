@@ -1,8 +1,10 @@
 
 import 'package:flutter/material.dart';
+import 'package:spendwise_project/models/expense_model.dart';
 import 'package:spendwise_project/widgets/bottom_nav_bar.dart';
 import 'package:spendwise_project/widgets/budget_progress_bar.dart';
 import 'package:spendwise_project/widgets/budget_summary_card.dart';
+import 'package:spendwise_project/widgets/expnense_card.dart';
 import 'package:spendwise_project/widgets/screen_title.dart';
 
 class DashboardView extends StatefulWidget {
@@ -17,6 +19,11 @@ class _DashboardViewState extends State<DashboardView> {
   int selectedIndex=0;
    final double monthlyBudget=1000;
   final double spent=325;
+
+   final List<ExpenseModel> expenses = const [
+    ExpenseModel(title: 'Shopping', category: 'Shopping', amount: 150.0),
+    ExpenseModel(title: 'Groceries', category: 'Food', amount: 85.0),
+  ];
   @override
   Widget build(BuildContext context) {
   final double remaining=monthlyBudget-spent;
@@ -31,14 +38,7 @@ class _DashboardViewState extends State<DashboardView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 20,),
-              // Text(
-              //   'Dashboard',
-              //   style: TextStyle(
-              //     fontSize: 30,
-              //     color:Colors.black,
-              //     fontWeight: FontWeight.bold,
-              //   ),
-              // ),
+              
               ScreenTitle(title: 'Dashboard'),
               const SizedBox(height: 10,),
         
@@ -59,7 +59,18 @@ class _DashboardViewState extends State<DashboardView> {
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
-                )
+                ),
+                const SizedBox(height: 12,),
+               ...expenses.take(2).map((expense){
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child:ExpnenseCard(
+                    title: expense.title, 
+                    amount: expense.amount
+                    )
+
+                  );
+               })
             ],
           ),
           ),

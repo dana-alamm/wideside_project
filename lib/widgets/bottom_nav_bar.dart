@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:spendwise_project/theme/app_colors.dart';
+import 'package:spendwise_project/views/add_expenses_view.dart';
 import 'package:spendwise_project/views/dashboard_view.dart';
 import 'package:spendwise_project/views/transactions_view.dart';
 
@@ -38,17 +39,26 @@ class BottomNavBar extends StatelessWidget {
               MaterialPageRoute(builder: (context)=>TransactionsView()), 
               (route)=>false);
           }
+          else if(index==2){
+            Navigator.push(
+              context, 
+              MaterialPageRoute(builder: (context)=>AddExpensesView()), 
+              );
+              return;
+          }
         },
         elevation: 0,
         backgroundColor: Colors.transparent,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppColors.brimaryBlue,
         unselectedItemColor: Colors.grey,
+        iconSize: 24,
         selectedFontSize: 11,
         unselectedFontSize: 11,
         items:[
           BottomNavigationBarItem(icon: Icon(Icons.home_filled),label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.payment),label:'Expenses'),
+          BottomNavigationBarItem(icon: Icon(Icons.add_box_outlined,),label:'Add ' ),
           BottomNavigationBarItem(icon: Icon(Icons.settings),label: 'Settings'),
         ]
         )
