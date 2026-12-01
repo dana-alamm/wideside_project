@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:spendwise_project/theme/app_colors.dart';
 import 'package:spendwise_project/views/add_expenses_view.dart';
 import 'package:spendwise_project/views/dashboard_view.dart';
+import 'package:spendwise_project/views/settings_view.dart';
 import 'package:spendwise_project/views/transactions_view.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -45,6 +46,12 @@ class BottomNavBar extends StatelessWidget {
               MaterialPageRoute(builder: (context)=>AddExpensesView()), 
               );
               return;
+          }
+          else if(index==3){
+            Navigator.pushAndRemoveUntil(
+              context, 
+              MaterialPageRoute(builder: (context)=>SettingsView()), 
+              (route)=>false);
           }
         },
         elevation: 0,
