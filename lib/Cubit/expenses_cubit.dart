@@ -5,10 +5,16 @@ import 'package:spendwise_project/models/expense_model.dart';
 class ExpensesCubit extends Cubit<ExpensesState>{
   ExpensesCubit():super(const ExpensesState());
 
-  void addExpense(ExpenseModel expense){
-    final updateExpenses=List<ExpenseModel>.from(state.expenses)
+  bool addExpense(ExpenseModel expense){
+    
+    final nextTotalSpent=state.totalSpent+expense.amount;
+    if(nextTotalSpent>state.monthlyBudget){
+      return false;
+    }
+   final updateExpenses=List<ExpenseModel>.from(state.expenses)
      ..add(expense);
     emit(state.copyWith(expenses: updateExpenses));
+    return true;
 
   }
 

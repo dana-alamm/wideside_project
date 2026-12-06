@@ -75,7 +75,31 @@ class _AddExpensesViewState extends State<AddExpensesView> {
       amount: amount,
     );
 
-    context.read<ExpensesCubit>().addExpense(newExpense);
+    final isAdded= context.read<ExpensesCubit>().addExpense(newExpense);
+
+    if(!isAdded){
+      final remaining=context.read<ExpensesCubit>().state.monthlyBudget;
+      final FormattedRemainng=remaining==remaining.roundToDouble()
+       ?'${remaining.toInt()}JOD' 
+       : '${remaining.toStringAsFixed(2)} JOD';
+
+       ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Exceeds remaining Budget! You only have $FormattedRemainng left',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          backgroundColor: Colors.redAccent,
+          behavior: SnackBarBehavior.floating,
+          shape:RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(10),
+          )
+          )
+       );
+      return;
+    }
+
+   
 
   // Navigator.pop(context,newExpense);
   if(Navigator.canPop(context)){
